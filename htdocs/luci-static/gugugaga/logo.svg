@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="#0a84ff"/>
+  <rect x="9" y="9" width="46" height="46" rx="13" fill="#ffffff" fill-opacity="0.16"/>
+  <text x="32" y="41" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="26" font-weight="600" fill="#ffffff">gg</text>
+</svg>

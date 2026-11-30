@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>gugugaga — 静态预览</title>
+	<link rel="stylesheet" href="../htdocs/luci-static/gugugaga/cascade.css">
+	<script src="../htdocs/luci-static/gugugaga/gugugaga.js"></script>
+	<style>
+		.preview-login .gg-shell { display: none; }
+		.gg-auth { display: none; }
+		.preview-login .gg-auth { display: grid; }
+	</style>
+</head>
+<body class="gg-body">
+
+<div class="gg-shell">
+	<aside class="gg-sidebar" id="gg-sidebar" aria-label="导航">
+		<div class="gg-sidebar-head">
+			<a class="gg-brand" href="#">
+				<img src="../htdocs/luci-static/gugugaga/logo.svg" alt="" width="28" height="28">
+				<span>OpenWrt</span>
+			</a>
+			<button type="button" class="gg-icon-btn gg-sidebar-close" id="gg-sidebar-close" aria-label="关闭菜单">
+				<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+			</button>
+		</div>
+
+		<nav class="gg-nav" id="gg-nav">
+			<div class="gg-nav-group" data-open="true">
+				<button type="button" class="gg-nav-group-title">状态 <span class="gg-chevron">⌄</span></button>
+				<ul class="gg-nav-sub">
+					<li><a class="gg-nav-item active" href="#">总览</a></li>
+					<li><a class="gg-nav-item" href="#">实时信息</a></li>
+					<li><a class="gg-nav-item" href="#">无线</a></li>
+				</ul>
+			</div>
+
+			<div class="gg-nav-group" data-open="false">
+				<button type="button" class="gg-nav-group-title">网络 <span class="gg-chevron">⌄</span></button>
+				<ul class="gg-nav-sub">
+					<li><a class="gg-nav-item" href="#">接口</a></li>
+					<li><a class="gg-nav-item" href="#">无线</a></li>
+					<li><a class="gg-nav-item" href="#">DHCP / DNS</a></li>
+					<li><a class="gg-nav-item" href="#">防火墙</a></li>
+				</ul>
+			</div>
+
+			<div class="gg-nav-group" data-open="false">
+				<button type="button" class="gg-nav-group-title">系统 <span class="gg-chevron">⌄</span></button>
+				<ul class="gg-nav-sub">
+					<li><a class="gg-nav-item" href="#">系统</a></li>
+					<li><a class="gg-nav-item" href="#">管理权</a></li>
+					<li><a class="gg-nav-item" href="#">软件包</a></li>
+					<li><a class="gg-nav-item" href="#">启动项</a></li>
+				</ul>
+			</div>
+		</nav>
+
+		<div class="gg-sidebar-foot">
+			<div class="gg-segment" role="group" aria-label="外观">
+				<button type="button" data-gg-appearance="auto" class="selected">跟随</button>
+				<button type="button" data-gg-appearance="light">浅色</button>
+				<button type="button" data-gg-appearance="dark">深色</button>
+			</div>
+		</div>
+	</aside>
+
+	<div class="gg-scrim" id="gg-scrim"></div>
+
+	<div class="gg-main">
+		<header class="gg-toolbar" id="gg-toolbar">
+			<button type="button" class="gg-icon-btn gg-menu-toggle" id="gg-menu-toggle" aria-label="打开菜单">
+				<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+			</button>
+			<div class="gg-toolbar-spacer"></div>
+			<div id="indicators" class="gg-indicators"></div>
+		</header>
+
+		<main id="maincontent" class="gg-content">
+			<div class="gg-hero">
+				<div class="gg-hero-main">
+					<span class="gg-eyebrow">System overview</span>
+					<h2>OpenWrt</h2>
+					<p>x86/64 · OpenWrt 25.12</p>
+				</div>
+				<div class="gg-hero-live"><span class="gg-live-dot"></span>Live</div>
+			</div>
+
+			<div class="alert-message warning">
+				<h4>新手提示</h4>
+				<p>这是静态视觉预览，不会修改路由器配置。侧栏、外观与移动端抽屉均可交互。</p>
+			</div>
+
+			<ul class="tabs">
+				<li class="active"><a href="#">总览</a></li>
+				<li><a href="#">实时信息</a></li>
+				<li><a href="#">无线</a></li>
+			</ul>
+
+			<div class="cbi-map">
+				<h2 name="content">网络状态</h2>
+				<div class="cbi-map-descr">接口与地址概览。</div>
+
+				<div class="cbi-section">
+					<h3>接口</h3>
+					<div class="cbi-section-node">
+						<div class="cbi-value">
+							<label class="cbi-value-title">LAN</label>
+							<div class="cbi-value-field">192.168.1.1 / 24</div>
+						</div>
+						<div class="cbi-value">
+							<label class="cbi-value-title">WAN</label>
+							<div class="cbi-value-field">10.0.0.12 / 24 · 已连接</div>
+						</div>
+						<div class="cbi-value">
+							<label class="cbi-value-title">DNS</label>
+							<div class="cbi-value-field">1.1.1.1, 8.8.8.8</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="cbi-section cbi-section-table">
+					<table>
+						<thead>
+							<tr><th>设备</th><th>接口</th><th>速率</th><th>状态</th></tr>
+						</thead>
+						<tbody>
+							<tr><td>eth0</td><td>LAN</td><td>1 Gbps</td><td>运行中</td></tr>
+							<tr><td>eth1</td><td>WAN</td><td>1 Gbps</td><td>运行中</td></tr>
+							<tr><td>wlan0</td><td>WLAN</td><td>866 Mbps</td><td>已启用</td></tr>
+						</tbody>
+					</table>
+				</div>
+
+				<div class="cbi-page-actions">
+					<button type="button" class="cbi-button cbi-button-reset">重置</button>
+					<button type="button" class="cbi-button cbi-button-save">保存</button>
+					<button type="button" class="cbi-button cbi-button-apply">保存并应用</button>
+				</div>
+			</div>
+
+			<div class="cbi-section">
+				<h3>系统资源</h3>
+				<div class="cbi-value">
+					<label class="cbi-value-title">CPU 负载</label>
+					<div class="cbi-value-field">
+						<div class="progressbar"><div style="width:18%"></div></div>
+					</div>
+				</div>
+				<div class="cbi-value">
+					<label class="cbi-value-title">内存占用</label>
+					<div class="cbi-value-field">
+						<div class="progressbar"><div style="width:42%"></div></div>
+					</div>
+				</div>
+				<div class="cbi-value">
+					<label class="cbi-value-title">运行时长</label>
+					<div class="cbi-value-field">3 天 14 小时</div>
+				</div>
+			</div>
+		</main>
+
+		<footer class="gg-footer">
+			<span>Powered by <a href="#">LuCI</a> / <a href="#">OpenWrt 25.12</a></span>
+			<ul class="breadcrumb"><li>admin</li><li>status</li></ul>
+		</footer>
+	</div>
+</div>
+
+<div class="gg-auth">
+	<div class="gg-auth-visual">
+		<div class="gg-auth-brand">
+			<img src="../htdocs/luci-static/gugugaga/logo.svg" alt="" width="40" height="40">
+			<span>gugugaga</span>
+		</div>
+		<div class="gg-auth-copy">
+			<h2>Your network, clearly.</h2>
+			<p>A calm, glass-like control surface for OpenWrt.</p>
+		</div>
+		<div class="gg-auth-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+	</div>
+	<form class="gg-auth-card" onsubmit="return false">
+		<div class="gg-auth-card-head">
+			<h1>Sign in</h1>
+			<p>Enter your router credentials to continue.</p>
+		</div>
+		<div class="gg-field">
+			<label for="preview-user">Username</label>
+			<input id="preview-user" type="text" autocomplete="username" value="root">
+		</div>
+		<div class="gg-field">
+			<label for="preview-pass">Password</label>
+			<input id="preview-pass" type="password" autocomplete="current-password" placeholder="••••••••">
+		</div>
+		<button type="submit" class="gg-btn gg-btn-primary gg-auth-submit">Log in</button>
+	</form>
+</div>
+
+</body>
+</html>
