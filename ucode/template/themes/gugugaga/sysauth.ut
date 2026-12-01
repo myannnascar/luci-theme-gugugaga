@@ -12,7 +12,7 @@
 			<span>gugugaga</span>
 		</div>
 		<div class="gg-auth-copy">
-			<h2>{{ _('Your network, clearly.')</h2>
+			<h2>{{ _('Your network, clearly.') }}</h2>
 			<p>{{ _('A calm, glass-like control surface for OpenWrt.') }}</p>
 		</div>
 		<div class="gg-auth-orbit" aria-hidden="true">
