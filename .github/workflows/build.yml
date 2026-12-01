@@ -52,6 +52,9 @@ jobs:
         run: |
           rm -rf sdk/feeds/luci/themes/luci-theme-gugugaga
           cp -a luci-theme-gugugaga sdk/feeds/luci/themes/luci-theme-gugugaga
+          mkdir -p sdk/package/feeds/luci
+          ln -sfn ../../../feeds/luci/themes/luci-theme-gugugaga sdk/package/feeds/luci/luci-theme-gugugaga
+          ls -l sdk/package/feeds/luci/luci-theme-gugugaga
 
       - name: Enable package and regenerate config
         working-directory: sdk

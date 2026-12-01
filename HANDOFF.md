@@ -13,6 +13,8 @@ git clone https://github.com/openwrt/openwrt.git
 cd openwrt
 ./scripts/feeds update -a && ./scripts/feeds install -a
 cp -r /path/to/luci-theme-gugugaga feeds/luci/themes/
+mkdir -p package/feeds/luci
+ln -sfn ../../../feeds/luci/themes/luci-theme-gugugaga package/feeds/luci/luci-theme-gugugaga
 ./scripts/feeds install -a
 echo 'CONFIG_PACKAGE_luci-theme-gugugaga=y' >> .config
 make defconfig
