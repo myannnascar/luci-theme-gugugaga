@@ -21,7 +21,7 @@ make package/feeds/luci/luci-theme-gugugaga/compile -j$(nproc) V=s
 
 注意：Makefile 使用 `include ../../luci.mk`，必须放在 `feeds/luci/themes/` 下。直接放 `package/` 会找不到 `luci.mk`。
 
-也可直接使用 GitHub Actions：`.github/workflows/build.yml` 会用 25.12 和 main 两套 x86 SDK 编译并上传 `.apk`，推送 `v*` 标签会自动发 Release。
+也可直接使用 GitHub Actions：`.github/workflows/build.yml` 会用 main snapshot x86 SDK 编译并上传 `.apk`，推送 `v*` 标签会自动发 Release。
 
 25.12 / main 输出 `.apk`，x86 常见路径：`bin/packages/x86_64/base/`。
 

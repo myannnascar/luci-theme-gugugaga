@@ -23,7 +23,7 @@
 | 设计系统 | 完成 | 语义 token、同心圆角、玻璃材质、深浅模式、CBI 组件覆盖 |
 | 交互 | 完成 | 外观切换、移动端抽屉、滚动边缘、外观持久化 |
 | 预览 | 完成 | `preview/index.html`、`preview/login.html` |
-| CI | 已配置 | `.github/workflows/build.yml`，25.12 与 main 双 SDK 编译 |
+| CI | 已配置 | `.github/workflows/build.yml`，main snapshot SDK 编译 |
 | 验证 | 部分 | 静态检查 + Playwright 三套渲染复核；CI 尚未在 GitHub 实跑 |
 
 ## 3. 架构与运行流
@@ -86,7 +86,7 @@ LuCI 请求
 4. **资源优化**：壁纸已是 SVG；如需更真实折射，评估压缩 WebP（< 300 KB）。
 5. **i18n 审计**：补齐 `_()` 包装，检查中英文长度对布局的影响。
 6. **可访问性**：键盘导航、焦点环、对比度、reduced-motion。
-7. **CI 实跑**：在 GitHub 触发 workflow，确认双 SDK 出包与 `v*` 标签 Release 上传。
+7. **CI 实跑**：在 GitHub 触发 workflow，确认 main SDK 出包与 `v*` 标签 Release 上传。
 8. **发布**：版本号、changelog、截图、仓库说明。
 
 验收标准：真机可安装切换、所有核心页面无错位、深浅模式可读、移动抽屉可用、无 JS 报错、包小于 2 MB。
